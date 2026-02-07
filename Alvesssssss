@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Painel - Login</title>
+<style>
+html, body{
+    height:100%;
+    margin:0;
+    background:#0a0a0a;
+    font-family:Arial;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+}
+
+#loginBox{
+    background:#111;
+    padding:20px;
+    border-radius:12px;
+    box-shadow:0 0 15px cyan;
+    width:250px;
+    text-align:center;
+}
+
+#loginBox input{
+    width:100%;
+    padding:8px;
+    margin:5px 0;
+    border-radius:6px;
+    border:none;
+    background:#222;
+    color:white;
+    text-align:center;
+}
+
+#loginBox button{
+    width:100%;
+    padding:8px;
+    margin-top:10px;
+    border:none;
+    border-radius:6px;
+    background:cyan;
+    color:black;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+/* Painel existente */
+#toggle{
+    position:absolute;
+    top:100px;
+    left:50px;
+    background:#111;
+    color:white;
+    padding:8px;
+    border-radius:10px;
+    box-shadow:0 0 10px cyan;
+    cursor:pointer;
+    z-index:999;
+    touch-action:none;
+    transition:opacity 0.3s;
+    display:none; /* começa escondido */
+}
+
+#painel{
+    width:280px;
+    background:#111;
+    border-radius:12px;
+    padding:10px;
+    color:white;
+    position:absolute;
+    top:100px;
+    left:100px;
+    box-shadow:0 0 15px cyan;
+    display:none;
+    touch-action:none;
+    transition:opacity 0.3s, transform 0.3s;
+}
+
+#fechar{
+    position:absolute;
+    top:5px;
+    right:5px;
+    background:#222;
+    padding:2px 6px;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+.abas button{
+    background:#222;
+    color:white;
+    border:none;
+    padding:5px;
+    margin:2px;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+.aba{
+    display:none;
+    margin-top:8px;
+}
+
+.fpsbar{
+    height:6px;
+    background:cyan;
+    margin-top:8px;
+    animation:fps 1s infinite alternate;
+}
+
+@keyframes fps{
+    from{width:30%;}
+    to{width:100%;}
+}
+
+.opcao{
+    margin:4px 0;
+}
+</style>
+</head>
+
+<body>
+
+<div id="loginBox">
+    <h3> Alves sensi</h3>
+    <input type="password" id="pass" placeholder="Digite a key">
+    <button onclick="login()">Entrar</button>
+</div>
+
+<div id="toggle">ㅤㅤ</div>
+
+<div id="painel">
+
+<div id="fechar">^</div>
+
+ PAINEL ALVES (FFH4X)
+
+<div class="abas">
+    <button onclick="openTab('tricks')">Tricks</button>
+    <button onclick="openTab('security')">Security</button>
+    <button onclick="openTab('visual')">Visual</button>
+    <button onclick="openTab('info')">Info</button>
+</div>
+
+<div id="tricks" class="aba">
+    <div class="opcao"><input type="checkbox"> Calibrar mira</div>
+    <div class="opcao"><input type="checkbox"> Auxílio de mira</div>
+    <div class="opcao"><input type="checkbox"> Calibrar tela</div>
+    <div class="opcao"><input type="checkbox"> Calibrar sensibilidade</div>
+    <div class="opcao"><input type="checkbox"> puxada suave</div>
+    <div class="opcao"><input type="checkbox"> Zero delay ao toque</div>
+    <div class="opcao">
+        Força da puxada: <span id="pullValue">0</span>/5
+        <input type="range" min="0" max="5" value="0" id="pullSlider">
+    </div>
+    <div class="opcao">
+        <input type="checkbox" id="maxPrecision"> Máximo de precisão
+    </div>
+    <div class="opcao">
+        Precisão: <span id="precisionValue">0</span>/10
+        <input type="range" min="0" max="10" value="0" id="precisionSlider">
+    </div>
+    <div class="opcao">
+        <button onclick="abrirFF()" style="
+        width:100%;
+        background:#00ffff22;
+        color:white;
+        border:none;
+        padding:8px;
+        border-radius:8px;
+        box-shadow:0 0 10px cyan;
+        cursor:pointer;">
+         INJECT FUNCTIONS
+        </button>
+    </div>
+    <audio id="injectSound" src="iPhone Notification _ Sound Effect(MP3_160K).mp3"></audio>
+</div>
+
+<div id="security" class="aba">
+    <div class="opcao"><input type="checkbox"> Indetectable</div>
+    <div class="opcao"><input type="checkbox"> AI protection</div>
+    <div class="opcao"><input type="checkbox"> hide anti-cheat</div>
+    <div class="opcao"><input type="checkbox"> extra protection</div>
+</div>
+
+<div id="visual" class="aba">
+    <div class="opcao">
+        <input type="checkbox" onchange="modoStreamer(this)" id="streamerToggle">
+        Comer caneco do analista 🤣
+    </div>
+</div>
+
+<div id="info" class="aba">
+    <p>Status: ONLINE!!!</p>
+    <p>Created By: @Alves_pjll</p>
+    <p>Bateria: <span id="bateria">Carregando...</span></p>
+    <p> Modelo do telefone: <span id="modelo"></span></p>
+</div>
+
+<div class="fpsbar"></div>
+</div>
+
+<script>
+// LOGIN
+function login(){
+    const pass = document.getElementById("pass").value;
+    if(pass === "KeyA7B9C4D2E6F8G1H5"){
+        document.getElementById("loginBox").style.display="none";
+        showFloating();
+    } else {
+        alert("Key incorreta!");
+    }
+}
+
+// Mostrar flutuante com animação
+function showFloating(){
+    let toggleBtn = document.getElementById("toggle");
+    toggleBtn.style.display="block";
+    toggleBtn.style.opacity=0;
+    toggleBtn.style.transform="scale(0.8)";
+    setTimeout(()=>{
+        toggleBtn.style.transition = "opacity 0.3s, transform 0.3s";
+        toggleBtn.style.opacity = 1;
+        toggleBtn.style.transform = "scale(1)";
+    },50);
+}
+
+// PAINEL
+let painel=document.getElementById("painel");
+let toggleBtn=document.getElementById("toggle");
+let fechar=document.getElementById("fechar");
+let streamerToggle = document.getElementById("streamerToggle");
+
+// Clique no flutuante abre painel com animação
+toggleBtn.onclick=function(){
+    toggleBtn.style.display="none";
+    painel.style.display="block";
+    painel.style.opacity = 0;
+    painel.style.transform = "scale(0.8)";
+    setTimeout(()=>{
+        painel.style.transition = "opacity 0.3s, transform 0.3s";
+        painel.style.opacity = 1;
+        painel.style.transform = "scale(1)";
+    },50);
+}
+
+// Fechar
+fechar.onclick=function(){
+    painel.style.opacity=0;
+    painel.style.transform="scale(0.8)";
+    setTimeout(()=>{
+        painel.style.display="none";
+        toggleBtn.style.display="block";
+        toggleBtn.style.opacity = streamerToggle.checked?"0.05":"1";
+    },300);
+}
+
+// abas
+function openTab(id){
+    document.querySelectorAll(".aba").forEach(el=>el.style.display="none");
+    document.getElementById(id).style.display="block";
+}
+
+function modoStreamer(el){
+    if(el.checked){
+        painel.style.opacity = "0.05";
+        toggleBtn.style.opacity = "0.05";
+    } else {
+        painel.style.opacity = "1";
+        toggleBtn.style.opacity = "1";
+    }
+}
+
+// sliders
+let slider=document.getElementById("precisionSlider");
+let value=document.getElementById("precisionValue");
+let maxPrecision=document.getElementById("maxPrecision");
+value.innerText = slider.value;
+slider.oninput=function(){ value.innerText=this.value; }
+maxPrecision.onchange=function(){ if(maxPrecision.checked){ slider.value=10; value.innerText=10; } }
+
+let pullSlider=document.getElementById("pullSlider");
+let pullValue=document.getElementById("pullValue");
+pullValue.innerText = pullSlider.value;
+pullSlider.oninput=function(){ pullValue.innerText=this.value; }
+
+// INJECT + som + abrir FF
+function abrirFF(){
+    let audio=document.getElementById("injectSound");
+    audio.currentTime=0;
+    audio.play();
+    try{
+        window.location.href="intent://#Intent;package=com.dts.freefireth;end";
+    }catch(e){
+        window.location.href="https://play.google.com/store/apps/details?id=com.dts.freefireth";
+    }
+}
+
+// arrastar painel
+let offsetX=0,offsetY=0,isDragging=false;
+painel.addEventListener("mousedown",startDrag);
+painel.addEventListener("touchstart",startDrag);
+function startDrag(e){
+    if(e.target.tagName==="INPUT"||e.target.tagName==="LABEL"||e.target.tagName==="SPAN"||e.target.tagName==="BUTTON"||e.target.id==="fechar") return;
+    isDragging=true;
+    let t=e.touches?e.touches[0]:e;
+    offsetX=t.clientX-painel.offsetLeft;
+    offsetY=t.clientY-painel.offsetTop;
+}
+document.addEventListener("mousemove",drag);
+document.addEventListener("touchmove",drag);
+function drag(e){ if(!isDragging) return; let t=e.touches?e.touches[0]:e; painel.style.left=(t.clientX-offsetX)+"px"; painel.style.top=(t.clientY-offsetY)+"px"; }
+document.addEventListener("mouseup",()=>isDragging=false);
+document.addEventListener("touchend",()=>isDragging=false);
+
+// arrastar botão
+let btnOffsetX=0,btnOffsetY=0,btnDragging=false;
+toggleBtn.addEventListener("mousedown",startBtnDrag);
+toggleBtn.addEventListener("touchstart",startBtnDrag);
+function startBtnDrag(e){
+    btnDragging=true;
+    let t=e.touches?e.touches[0]:e;
+    btnOffsetX=t.clientX-toggleBtn.offsetLeft;
+    btnOffsetY=t.clientY-toggleBtn.offsetTop;
+}
+document.addEventListener("mousemove",dragBtn);
+document.addEventListener("touchmove",dragBtn);
+function dragBtn(e){
+    if(!btnDragging)return;
+    let t=e.touches?e.touches[0]:e;
+    toggleBtn.style.left=(t.clientX-btnOffsetX)+"px";
+    toggleBtn.style.top=(t.clientY-btnOffsetY)+"px";
+}
+document.addEventListener("mouseup",()=>btnDragging=false);
+document.addEventListener("touchend",()=>btnDragging=false);
+
+// bateria
+if(navigator.getBattery){
+    navigator.getBattery().then(b=>{
+        function atualizar(){ document.getElementById("bateria").innerText=Math.round(b.level*100)+"%"; }
+        atualizar();
+        b.addEventListener("levelchange",atualizar);
+    });
+}else{
+    document.getElementById("bateria").innerText="Indisponível";
+}
+document.getElementById("modelo").innerText=navigator.userAgent;
+
+</script>
+
+</body>
+</html>
